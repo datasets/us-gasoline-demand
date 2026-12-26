@@ -4,7 +4,7 @@ Americans use 6% less gasoline than they did before the pandemic. Over the 52 we
 
 - **Gasoline peaked in 2016**, at 9.4 million barrels a day over 52 weeks. After the pandemic it climbed back to 9.1 million by March 2022, then slipped again.
 - **In April 2020 demand fell by almost half.** In the week to 3 April it was 5.1 million barrels a day, against 9.7 million three weeks earlier.
-- **Jet fuel is back.** Use fell to 0.6 million barrels a day in May 2020. In the four weeks to 24 July 2026 it was 1.9 million, more than in any four weeks of 2019.
+- **Jet fuel is back.** Use fell to 0.6 million barrels a day in May 2020. In the four weeks to 24 July 2026 it was 1.9 million, the most in any four weeks since the data begins in 1991.
 - **Diesel is lower too**: 3.8 million barrels a day over the last 52 weeks, against 4 million before the pandemic.
 
 ## Data
