@@ -1,0 +1,513 @@
+{
+  "name": "us-gasoline-demand",
+  "title": "US Gasoline, Diesel and Jet Fuel Demand, Weekly",
+  "description": "Americans use 6% less gasoline than before the pandemic: 8.7 million barrels a day over the 52 weeks to 18 December 2026, against 9.3 million in early 2020. Weekly use of gasoline, diesel, jet fuel and propane since 1991.",
+  "keywords": [
+    "US gasoline demand",
+    "gasoline consumption",
+    "product supplied",
+    "diesel demand",
+    "jet fuel demand",
+    "oil demand",
+    "EIA weekly petroleum status report"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain (US government)",
+      "path": "https://www.eia.gov/about/copyrights_reuse.php"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Energy Information Administration: Weekly Product Supplied",
+      "path": "https://www.eia.gov/dnav/pet/pet_cons_wpsup_k_w.htm"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "maxLagDays": 24,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "weekly": {
+          "key": "week",
+          "dateField": "week",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "weekly",
+      "path": "data/weekly.csv",
+      "title": "US use of oil products by week",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "week"
+        ],
+        "fields": [
+          {
+            "name": "week",
+            "type": "date",
+            "description": "The Friday on which the week ends."
+          },
+          {
+            "name": "total",
+            "type": "integer",
+            "description": "All oil products together, thousand barrels a day."
+          },
+          {
+            "name": "gasoline",
+            "type": "integer",
+            "description": "Gasoline (finished motor gasoline, which includes ethanol), thousand barrels a day."
+          },
+          {
+            "name": "diesel",
+            "type": "integer",
+            "description": "Diesel and heating oil (distillate fuel oil), thousand barrels a day."
+          },
+          {
+            "name": "jet_fuel",
+            "type": "integer",
+            "description": "Jet fuel, thousand barrels a day."
+          },
+          {
+            "name": "propane",
+            "type": "integer",
+            "description": "Propane and propylene, thousand barrels a day. From April 2004."
+          },
+          {
+            "name": "residual_fuel_oil",
+            "type": "integer",
+            "description": "Heavy fuel oil, burned mostly by ships and power plants, thousand barrels a day."
+          },
+          {
+            "name": "other",
+            "type": "integer",
+            "description": "All other products, such as raw materials for plastics and asphalt, thousand barrels a day. From April 2004."
+          },
+          {
+            "name": "gasoline_4_week_average",
+            "type": "integer",
+            "description": "Gasoline, average of this and the three weeks before, thousand barrels a day."
+          },
+          {
+            "name": "gasoline_52_week_average",
+            "type": "integer",
+            "description": "Gasoline, average of this and the 51 weeks before, thousand barrels a day. Evens out the seasons."
+          },
+          {
+            "name": "diesel_52_week_average",
+            "type": "integer",
+            "description": "Diesel and heating oil, average of this and the 51 weeks before, thousand barrels a day."
+          },
+          {
+            "name": "jet_fuel_4_week_average",
+            "type": "integer",
+            "description": "Jet fuel, average of this and the three weeks before, thousand barrels a day."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "gasoline",
+      "title": "Americans use 6% less gasoline than they did before the pandemic",
+      "description": "US gasoline use, million barrels a day, average of the last 52 weeks, January 1992 to 18 December 2026. The scale does not start at zero.",
+      "resources": [
+        "weekly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.week) ? datum.week : toDate(datum.week + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.gasoline_52_week_average) && datum.gasoline_52_week_average !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.gasoline_52_week_average)*(0.001)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.4,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Million barrels a day",
+                  "tickCount": 6,
+                  "format": ".1f"
+                },
+                "scale": {
+                  "zero": false,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Week to",
+                  "format": "%-d %B %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Average of the last 52 weeks, million barrels a day",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2020-02-28'"
+              },
+              {
+                "calculate": "toNumber(datum.gasoline_52_week_average)*(0.001)",
+                "as": "v"
+              },
+              {
+                "calculate": "'February 2020: 9.3'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "right",
+              "dx": -4,
+              "dy": -22
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Million barrels a day",
+                  "tickCount": 6,
+                  "format": ".1f"
+                },
+                "scale": {
+                  "zero": false,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == datum.last"
+              },
+              {
+                "calculate": "toNumber(datum.gasoline_52_week_average)*(0.001)",
+                "as": "v"
+              },
+              {
+                "calculate": "format(datum.v,'.1f')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 5
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Million barrels a day",
+                  "tickCount": 6,
+                  "format": ".1f"
+                },
+                "scale": {
+                  "zero": false,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "jet-fuel",
+      "title": "Jet fuel came back: US use fell by two thirds in spring 2020 and in July 2026 was higher than in any month of 2019",
+      "description": "US jet fuel use, million barrels a day, average of the last four weeks, January 2010 to 18 December 2026.",
+      "resources": [
+        "weekly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.week) ? datum.week : toDate(datum.week + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "filter": "datum.day >= '2010-01-01'"
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.jet_fuel_4_week_average) && datum.jet_fuel_4_week_average !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.jet_fuel_4_week_average)*(0.001)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.2,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Million barrels a day",
+                  "tickCount": 5,
+                  "format": ".1f"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Week to",
+                  "format": "%-d %B %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Average of the last four weeks, million barrels a day",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2020-05-29'"
+              },
+              {
+                "calculate": "toNumber(datum.jet_fuel_4_week_average)*(0.001)",
+                "as": "v"
+              },
+              {
+                "calculate": "'May 2020: 0.6'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "right",
+              "dx": -10,
+              "dy": 0
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Million barrels a day",
+                  "tickCount": 5,
+                  "format": ".1f"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2026-07-24'"
+              },
+              {
+                "calculate": "toNumber(datum.jet_fuel_4_week_average)*(0.001)",
+                "as": "v"
+              },
+              {
+                "calculate": "'July 2026: 1.9'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "right",
+              "dx": 0,
+              "dy": -12
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Million barrels a day",
+                  "tickCount": 5,
+                  "format": ".1f"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
