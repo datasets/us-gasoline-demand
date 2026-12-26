@@ -60,7 +60,7 @@
           {
             "name": "total",
             "type": "integer",
-            "description": "All oil products together, thousand barrels a day."
+            "description": "All oil products together, thousand barrels a day. The source has none for 3 May 1991."
           },
           {
             "name": "gasoline",

@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 URL = "https://www.eia.gov/dnav/pet/xls/PET_CONS_WPSUP_K_W.xls"
 RAW, OUT = ROOT / "archive" / "pet_cons_wpsup_k_w.xls.gz", ROOT / "data" / "weekly.csv"
 live, START = "--offline" not in sys.argv, "1991-02-08"
+HOLE = ("total", "1991-05-03")   # the source has no total for this week
 # column: (series, the source's name for it, first week, lowest and highest plausible value)
 COLS = {"total": ("WRPUPUS2", "Petroleum Products", START, 12000, 27000), "gasoline": ("WGFUPUS2", "Finished Motor Gasoline", START, 4500, 12000), "diesel": ("WDIUPUS2", "Distillate Fuel Oil", START, 1800, 6000), "jet_fuel": ("WKJUPUS2", "Kerosene-Type Jet Fuel", START, 200, 3000),
         "propane": ("WPRUP_NUS_2", "Propane and Propylene", "2004-04-09", 100, 3500), "residual_fuel_oil": ("WREUPUS2", "Residual Fuel Oil", START, 0, 2500), "other": ("WWOUP_NUS_2", "Other Oils", "2004-04-09", 1500, 8500)}
@@ -37,7 +38,7 @@ assert weeks[0] == START and len(weeks) >= 1872 and all((day(b) - day(a)).days =
 if live: assert (datetime.date.today() - day(weeks[-1])).days <= 24, ("source has stopped", weeks[-1])
 rows = []
 for i, w in enumerate(weeks):
-    for c, (_, _, start, lo, hi) in COLS.items(): assert w not in V[c] and w < start or w in V[c] and lo <= V[c][w] <= hi, ("missing or implausible", c, w, V[c].get(w))
+    for c, (_, _, start, lo, hi) in COLS.items(): assert w not in V[c] and (w < start or (c, w) == HOLE) or w in V[c] and lo <= V[c][w] <= hi, ("missing or implausible", c, w, V[c].get(w))
     if w >= "2004-04-09": assert abs(sum(V[c][w] for c in COLS if c != "total") - V["total"][w]) <= 5, ("fuels do not add up to the total", w)
     mean = lambda c, n: f"{sum(V[c][x] for x in weeks[i - n + 1:i + 1]) / n:.0f}" if i >= n - 1 else ""
     rows.append({"week": w, **{c: f"{V[c][w]:.0f}" if w in V[c] else "" for c in COLS}, "gasoline_4_week_average": mean("gasoline", 4), "gasoline_52_week_average": mean("gasoline", 52), "diesel_52_week_average": mean("diesel", 52), "jet_fuel_4_week_average": mean("jet_fuel", 4)})
