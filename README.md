@@ -1,9 +1,9 @@
-Americans use 6% less gasoline than they did before the pandemic. Over the 52 weeks to 18 December 2026 it was 8.7 million barrels a day, against 9.3 million in the year to February 2020. This dataset shows how much gasoline, diesel, jet fuel and other oil products the US uses, every week since February 1991.
+The US uses 6% less gasoline than it did before the pandemic. Over the 52 weeks to 18 December 2026 it was 8.7 million barrels a day, against 9.3 million in the year to February 2020. This dataset shows how much gasoline, diesel, jet fuel and other oil products the US uses, every week since February 1991.
 
 ## What stands out
 
-- **Gasoline peaked in 2016**, at 9.4 million barrels a day over 52 weeks. After the pandemic it climbed back to 9.1 million by March 2022, then slipped again.
-- **In April 2020 demand fell by almost half.** In the week to 3 April it was 5.1 million barrels a day, against 9.7 million three weeks earlier.
+- **Gasoline use stopped growing long ago.** It levelled off near 9.4 million barrels a day in 2007, and again from 2016 to 2019.
+- **In spring 2020 demand fell by almost half within weeks.** In the week to 3 April it was 5.1 million barrels a day, against 9.7 million three weeks earlier.
 - **Jet fuel is back.** Use fell to 0.6 million barrels a day in May 2020. In the four weeks to 24 July 2026 it was 1.9 million, the most in any four weeks since the data begins in 1991.
 - **Diesel is lower too**: 3.8 million barrels a day over the last 52 weeks, against 4 million before the pandemic.
 
@@ -14,9 +14,9 @@ Americans use 6% less gasoline than they did before the pandemic. Over the 52 we
 ## Caveats
 
 - **This is oil leaving refineries, pipelines and terminals, not sales at the pump.** The US Energy Information Administration (EIA) calls it "product supplied" and uses it to stand for demand. A holiday or a storm can shift deliveries from one week to the next.
-- **Weekly figures are estimates.** The EIA publishes more exact monthly ones about two months later and doesn't go back to correct the weekly ones.
+- **Weekly figures are estimates.** The EIA publishes more exact monthly ones about two months later and rarely corrects the weekly ones. The monthly figures show a slightly smaller fall for gasoline: 5% rather than 6%.
 - **Gasoline includes the ethanol blended into it.** The way the EIA counts that changed in June 2010, so compare with years before then with care.
-- **"Diesel" includes heating oil**, so it rises in cold winters.
+- **"Diesel" includes heating oil**, so it rises in cold winters. Some diesel made from plants and waste fat is counted elsewhere, so part of the fall in diesel is a change of fuel.
 
 ## Source and licence
 

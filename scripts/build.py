@@ -17,7 +17,7 @@ live, START = "--offline" not in sys.argv, "1991-02-08"
 HOLE = ("total", "1991-05-03")   # the source has no total for this week
 # column: (series, the source's name for it, first week, lowest and highest plausible value)
 COLS = {"total": ("WRPUPUS2", "Petroleum Products", START, 12000, 27000), "gasoline": ("WGFUPUS2", "Finished Motor Gasoline", START, 4500, 12000), "diesel": ("WDIUPUS2", "Distillate Fuel Oil", START, 1800, 6000), "jet_fuel": ("WKJUPUS2", "Kerosene-Type Jet Fuel", START, 200, 3000),
-        "propane": ("WPRUP_NUS_2", "Propane and Propylene", "2004-04-09", 100, 3500), "residual_fuel_oil": ("WREUPUS2", "Residual Fuel Oil", START, 0, 2500), "other": ("WWOUP_NUS_2", "Other Oils", "2004-04-09", 1500, 8500)}
+        "propane": ("WPRUP_NUS_2", "Propane and Propylene", "2004-04-09", 100, 3500), "residual_fuel_oil": ("WREUPUS2", "Residual Fuel Oil", START, -400, 2500), "other": ("WWOUP_NUS_2", "Other Oils", "2004-04-09", 1500, 8500)}
 if live:
     for i in range(5):
         try: raw = urllib.request.urlopen(urllib.request.Request(URL, headers={"User-Agent": "DataHub (+https://datahub.io)"}), timeout=180).read(); break

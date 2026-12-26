@@ -1,7 +1,7 @@
 {
   "name": "us-gasoline-demand",
   "title": "US Gasoline, Diesel and Jet Fuel Demand, Weekly",
-  "description": "Americans use 6% less gasoline than before the pandemic: 8.7 million barrels a day over the 52 weeks to 18 December 2026, against 9.3 million in early 2020. Weekly use of gasoline, diesel, jet fuel and propane since 1991.",
+  "description": "The US uses 6% less gasoline than before the pandemic: 8.7 million barrels a day over the 52 weeks to 18 December 2026, against 9.3 million in the year to February 2020. Weekly use of gasoline, diesel, jet fuel and propane since 1991.",
   "keywords": [
     "US gasoline demand",
     "gasoline consumption",
@@ -119,7 +119,7 @@
   "views": [
     {
       "name": "gasoline",
-      "title": "Americans use 6% less gasoline than they did before the pandemic",
+      "title": "The US uses 6% less gasoline than it did before the pandemic",
       "description": "US gasoline use, million barrels a day, average of the last 52 weeks, January 1992 to 18 December 2026. The scale does not start at zero.",
       "resources": [
         "weekly"
@@ -213,7 +213,7 @@
                 "as": "v"
               },
               {
-                "calculate": "'February 2020: 9.3'",
+                "calculate": "'Year to February 2020: 9.3'",
                 "as": "lab"
               }
             ],
@@ -223,7 +223,7 @@
               "fontWeight": 600,
               "color": "#111827",
               "align": "right",
-              "dx": -4,
+              "dx": 4,
               "dy": -22
             },
             "encoding": {

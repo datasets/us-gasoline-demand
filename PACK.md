@@ -11,12 +11,12 @@ factcheck: independent agent, 27 December 2026
 
 Page: https://datahub.io/core/us-gasoline-demand
 
-Hook: Americans still use 6% less gasoline than before the pandemic.
+Hook: The US still uses 6% less gasoline than before the pandemic.
 
 One line: US use of gasoline, diesel, jet fuel and propane, every week since 1991.
 
 Post (own channels):
-- Americans use 6% less gasoline than before the pandemic: 8.7 million barrels a day, against 9.3 million in early 2020. Jet fuel is back to where it was. Every week since 1991: https://datahub.io/core/us-gasoline-demand
+- The US uses 6% less gasoline than before the pandemic: 8.7 million barrels a day over the past year, against 9.3 million in the year to February 2020. Jet fuel is back to where it was. Every week since 1991: https://datahub.io/core/us-gasoline-demand
 
 Credit: Source: US Energy Information Administration (public domain).
 
@@ -27,7 +27,7 @@ Companion story angle: Has America passed peak gasoline?
 ## bluesky
 
 ```
-Americans use 6% less gasoline than before the pandemic: 8.7 million barrels a day, against 9.3 million in early 2020. Jet fuel is back to where it was. Every week since 1991: {link}
+The US uses 6% less gasoline than before the pandemic: 8.7 million barrels a day over the past year, against 9.3 million in the year to February 2020. Jet fuel is back to where it was. Every week since 1991: {link}
 ```
 
 approve:
